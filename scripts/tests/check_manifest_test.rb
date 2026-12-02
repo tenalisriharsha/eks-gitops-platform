@@ -105,6 +105,50 @@ class CheckManifestTest < Minitest::Test
     end
   end
 
+  def test_valid_multi_source_application_passes
+    with_fixture(<<~YAML) do |path|
+      apiVersion: argoproj.io/v1alpha1
+      kind: Application
+      metadata:
+        name: multi-source-app
+        namespace: argocd
+      spec:
+        project: default
+        sources:
+          - repoURL: https://example.com/repo1.git
+            targetRevision: main
+            path: app1
+          - repoURL: https://example.com/repo2.git
+            targetRevision: main
+            path: app2
+        destination:
+          server: https://kubernetes.default.svc
+          namespace: sample-app
+    YAML
+      _out, err, status = run_checker(path)
+      assert status.success?, "a well-formed multi-source Application should pass, got: #{err}"
+    end
+  end
+
+  def test_application_with_empty_sources_and_no_source_fails
+    with_fixture(<<~YAML) do |path|
+      apiVersion: argoproj.io/v1alpha1
+      kind: Application
+      metadata:
+        name: broken-multi-source-app
+      spec:
+        project: default
+        sources: []
+        destination:
+          server: https://kubernetes.default.svc
+          namespace: sample-app
+    YAML
+      _out, err, status = run_checker(path)
+      refute status.success?, 'an Application with empty spec.sources and no spec.source should fail'
+      assert_match(/spec\.source/, err)
+    end
+  end
+
   def test_deployment_without_containers_fails
     with_fixture(<<~YAML) do |path|
       apiVersion: apps/v1
