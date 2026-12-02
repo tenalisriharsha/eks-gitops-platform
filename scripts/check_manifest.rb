@@ -33,7 +33,9 @@ ARGV.each do |path|
     missing << 'metadata.name' unless field(doc, 'metadata', 'name')
 
     if doc['kind'] == 'Application' && doc['apiVersion'].to_s.start_with?('argoproj.io')
-      missing << 'spec.source' unless field(doc, 'spec', 'source')
+      sources = field(doc, 'spec', 'sources')
+      has_sources = sources.is_a?(Array) && !sources.empty?
+      missing << 'spec.source' unless field(doc, 'spec', 'source') || has_sources
       missing << 'spec.destination' unless field(doc, 'spec', 'destination')
     end
 
