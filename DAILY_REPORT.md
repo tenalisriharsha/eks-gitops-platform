@@ -36,7 +36,7 @@ plus a manual `kubectl` fallback.
 
 - `./scripts/validate.sh` — Terraform `fmt -check`, `validate`, and `test`
   for every module and the `dev` environment, against mocked `aws`/`tls`
-  providers: **43 test runs, all passing**. It then runs
+  providers: **47 test runs, all passing**. It then runs
   `terraform/tests/required_version_test.rb`, which validates each module's
   declared `required_version` minimum against a real pinned Terraform
   binary: **4 test runs, all passing**.
