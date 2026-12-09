@@ -3,7 +3,9 @@
 #   1. Unit tests for scripts/check_manifest.rb, scripts/check-drift.sh, and
 #      the helm repo setup in this script and bootstrap-argocd.sh
 #      (scripts/tests/, pure Ruby stdlib + bundled minitest — no network, no
-#      cluster).
+#      cluster), plus the validate_wiring_test.rb and
+#      daily_report_terraform_test_count_test.rb regression tests that guard
+#      this validation flow itself.
 #   2. YAML syntax + required-field checks (scripts/check_manifest.rb, pure
 #      Ruby stdlib — no network, no cluster).
 #   3. `helm template` rendering of gitops/argocd/values.yaml against the
@@ -18,6 +20,8 @@ echo "==> scripts/tests unit tests"
 ruby "$repo_root/scripts/tests/check_manifest_test.rb"
 ruby "$repo_root/scripts/tests/helm_repo_setup_test.rb"
 ruby "$repo_root/scripts/tests/check_drift_test.rb"
+ruby "$repo_root/scripts/tests/validate_wiring_test.rb"
+ruby "$repo_root/terraform/tests/daily_report_terraform_test_count_test.rb"
 
 echo "==> YAML syntax + structural checks"
 manifests=$(find "$repo_root/gitops" "$repo_root/sample-app" -type f \( -name '*.yaml' -o -name '*.yml' \))
