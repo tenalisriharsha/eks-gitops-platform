@@ -191,7 +191,7 @@ enough.
 ## Resume point
 
 All five phases are complete. `make validate-all` is green (`./scripts/validate.sh`:
-43 Terraform test runs; `./scripts/validate-gitops.sh`: 26 Ruby unit tests in
+47 Terraform test runs; `./scripts/validate-gitops.sh`: 28 Ruby unit tests in
 `scripts/tests/` + YAML/structural checks + `helm template`). If picking
 this back up:
 

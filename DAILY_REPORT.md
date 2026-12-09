@@ -41,7 +41,7 @@ plus a manual `kubectl` fallback.
   declared `required_version` minimum against a real pinned Terraform
   binary: **4 test runs, all passing**.
 - `./scripts/validate-gitops.sh` — Ruby unit tests plus YAML/structural
-  checks plus a `helm template` render: **26 unit tests across three test
+  checks plus a `helm template` render: **28 unit tests across three test
   files** (`check_manifest_test.rb`, `helm_repo_setup_test.rb`,
   `check_drift_test.rb`), all passing, plus structural checks on every
   manifest under `gitops/` and `sample-app/`.
